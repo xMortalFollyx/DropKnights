@@ -8,7 +8,10 @@ DropKnights turns your squad into crusader knights. It changes looks and sound o
 [*][b]Knights:[/b] great helms, chainmail and white surcoats with red crosses.
 [*][b]Drop Leader:[/b] his own weathered plate, visored helm, green cloak and shoulder shield. Nobody else wears it.
 [*][b]Ground Forces:[/b] men-at-arms in quilted jacks, with three helmets and a shield or a pack.
-[*][b]Kestrel:[/b] white hull, red crosses. It flies the same as before.
+[*][b]Colonists:[/b] peasants in tunics, gowns, hoods and straw hats. Militia wear the same harness as your Ground Forces.
+[*][b]Buildings:[/b] every one redone in stone, oak, slate and red tile, with battlements, banners and crosses.
+[*][b]Vehicles and craft:[/b] tanks, walkers, drones, landers, gunships and the Kestrel in white with red crosses.
+[*][b]Mothership:[/b] a flying fortress with a great red cross on its hull and stone halls inside.
 [*][b]Title screen:[/b] Templar drop pods landing in the desert.
 [*][b]Interface:[/b] oak, gold and heraldic red with medieval pixel lettering. Every button works and sits where it did.
 [*][b]Names:[/b] every Dropnaut is Sir Somebody, drawn at random from about 180 names.
@@ -19,7 +22,7 @@ DropKnights turns your squad into crusader knights. It changes looks and sound o
 [h2]How to install[/h2]
 [olist]
 [*]Subscribe, then open [b]Main menu > Mods[/b].
-[*]Turn on [b]DropKnights[/b] and allow [b]Run code[/b]. The leader's armour, Kestrel, title screen, interface, music, portraits and names need it.
+[*]Turn on [b]DropKnights[/b] and allow [b]Run code[/b]. The buildings, vehicles, ships, leader's armour, title screen, interface, music, portraits and names need it.
 [*]Press [b]Reload mods[/b].
 [/olist]
 
@@ -27,7 +30,7 @@ DropKnights turns your squad into crusader knights. It changes looks and sound o
 [list]
 [*]Turn off Imperial Dominion first. The two mods change the same things.
 [*]The new names appear in campaigns you start with the mod on. Older saves keep their names.
-[*]Colonists, enemies and the Kestrel Light keep their normal look.
+[*]Enemies keep their normal look. Neutral towns share some of your buildings, so those turn medieval too.
 [/list]
 
 [h2]Source code and licence[/h2]

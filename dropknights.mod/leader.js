@@ -5,12 +5,12 @@ const LEADER = 'leader';
 // Arms only move once the game's combat module has loaded. A body built before that has its arms fixed in one
 // pose, and the game keeps such a body for everyone who looks the same. So never build one early, and if any
 // soldier has one, forget the stored bodies and build theirs again.
-const movingArms = game => !game.ARMS || game.ARMS.rig === true;
+export const movingArms = game => !game.ARMS || game.ARMS.rig === true;
 const tries = new WeakMap();
 
 // Swapping a body must also take the old one away. The game can leave it standing where the soldier was, frozen in
 // its last pose, while the real soldier walks off.
-function rebuild(game, u, world) {
+export function rebuild(game, u, world) {
   const old = u.mesh, holder = old.parent;
   game.setBody(u, u.bodyVariant || '', world);
   if (u.mesh === old) return;
@@ -33,7 +33,7 @@ function thaw(game, world) {
 }
 
 // The module that builds soldiers. Its file name changes with each game update.
-async function soldiers() {
+export async function soldiers() {
   const urls = [...document.querySelectorAll('script[type="module"][src],link[rel="modulepreload"]')].map(e => e.src || e.href)
     .concat(performance.getEntriesByType('resource').map(e => e.name));
   const boot = urls.find(u => /\/assets\/boot-[\w-]+\.js(\?|$)/.test(u));

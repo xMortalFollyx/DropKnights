@@ -47,6 +47,54 @@
       ],
       "source": "module",
       "placeholder": false
+    },
+    {
+      "id": "dropknights.mod:scFighter",
+      "name": "Crusader fighter",
+      "description": "Crusader fighter, white enamel with red crosses. Same size and mounts as the game's own.",
+      "bbox": [
+        14,
+        4,
+        11
+      ],
+      "worlds": [
+        "units-friendly",
+        "space"
+      ],
+      "source": "module",
+      "placeholder": false
+    },
+    {
+      "id": "dropknights.mod:scBomber",
+      "name": "Crusader bomber",
+      "description": "Crusader bomber, white enamel with red crosses. Same size and mounts as the game's own.",
+      "bbox": [
+        20,
+        5,
+        16
+      ],
+      "worlds": [
+        "units-friendly",
+        "space"
+      ],
+      "source": "module",
+      "placeholder": false
+    },
+    {
+      "id": "dropknights.mod:dropGunshipVtol",
+      "name": "Crusader gunship",
+      "description": "Crusader gunship, white enamel with red crosses. Same size and mounts as the game's own.",
+      "bbox": [
+        11,
+        3.2,
+        10
+      ],
+      "worlds": [
+        "units-friendly",
+        "space"
+      ],
+      "source": "module",
+      "placeholder": false
     }
   ]
 }
