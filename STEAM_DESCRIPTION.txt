@@ -36,6 +36,9 @@ The mod's code, models, art and music are free software under the [url=https://w
 
 The knight voices are not covered by the GPL. They are the game's own recordings, reprocessed, and belong to KAL Foundry.
 
+[h2]The Bastion[/h2]
+DropKnights comes from [url=https://thebastion.tv/]The Bastion | Multi-Game Community[/url]. Come and say hello.
+
 [h2]Bugs and ideas[/h2]
 Leave a comment here or open an issue on GitHub. Please include the mod version and your game version.
 
