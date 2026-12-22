@@ -1,0 +1,18 @@
+{
+  "id": "dropknights.mod",
+  "name": "DropKnights",
+  "version": "2.3.0",
+  "author": "xMortalFollyx",
+  "description": "Drop-Knights: your Dropnauts become crusader knights. Great helms and red-cross surcoats, an exclusive trench-knight armour for the Drop Leader, a white Kestrel with red crosses, deep helmeted voices, great helm portraits, a drop pod title screen, and a full 2-bit soundtrack of 16 songs that replaces the standard music. Looks and sound only. Weapons, gear, classes and balance are the base game's own.",
+  "script": "main.js",
+  "preview": "preview.png",
+  "requires": {
+    "caps": [
+      "table:OUTFITS",
+      "table:CRAFT"
+    ]
+  },
+  "conflicts": [
+    "imperial.dominion"
+  ]
+}

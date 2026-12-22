@@ -1,0 +1,42 @@
+[h1]DropKnights[/h1]
+[i]The drop pods are blessed. The rifles are loaded. Deus vult, Dropnauts.[/i]
+
+DropKnights turns your squad into crusader knights. It changes looks and sound only: weapons, gear, classes, health and balance stay exactly as the base game made them.
+
+[h2]What you get[/h2]
+[list]
+[*][b]Knights:[/b] great helms, chainmail and white surcoats with red crosses.
+[*][b]Drop Leader:[/b] his own weathered plate, visored helm, green cloak and shoulder shield. Nobody else wears it.
+[*][b]Ground Forces:[/b] men-at-arms in quilted jacks, with three helmets and a shield or a pack.
+[*][b]Kestrel:[/b] white hull, red crosses. It flies the same as before.
+[*][b]Title screen:[/b] Templar drop pods landing in the desert.
+[*][b]Names:[/b] every Dropnaut is Sir Somebody, drawn at random from about 180 names.
+[*][b]Voices:[/b] every squad line in a deep, stoic, helmeted voice.
+[*][b]Music:[/b] 16 original 2-bit songs replace the whole standard soundtrack, from a tavern jig to a monks' choir to chiptune metal.
+[/list]
+
+[h2]How to install[/h2]
+[olist]
+[*]Subscribe, then open [b]Main menu > Mods[/b].
+[*]Turn on [b]DropKnights[/b] and allow [b]Run code[/b]. The leader's armour, Kestrel, title screen, portraits and names need it.
+[*]Press [b]Reload mods[/b].
+[/olist]
+
+[h2]Good to know[/h2]
+[list]
+[*]Turn off Imperial Dominion first. The two mods change the same things.
+[*]The new names appear in campaigns you start with the mod on. Older saves keep their names.
+[*]Colonists, enemies and the Kestrel Light keep their normal look.
+[/list]
+
+[h2]Source code and licence[/h2]
+The source is on GitHub: [url=https://github.com/xMortalFollyx/DropKnights]github.com/xMortalFollyx/DropKnights[/url]
+
+The mod's code, models, art and music are free software under the [url=https://www.gnu.org/licenses/gpl-3.0.html]GNU General Public License v3.0[/url]. You may use, change and share them, as long as you share your version under the same licence.
+
+The knight voices are not covered by the GPL. They are the game's own recordings, reprocessed, and belong to KAL Foundry.
+
+[h2]Bugs and ideas[/h2]
+Leave a comment here or open an issue on GitHub. Please include the mod version and your game version.
+
+[i]Unofficial fan mod. DROPNAUTS belongs to KAL Foundry, who did not make or endorse this mod.[/i]

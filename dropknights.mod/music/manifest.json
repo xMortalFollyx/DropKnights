@@ -1,0 +1,578 @@
+{
+ "title_theme": {
+  "file": "drop-knights-march.mp3",
+  "vol": 0.75,
+  "pool": [
+   "title"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 80.0
+ },
+ "transit_sails": {
+  "file": "ale-for-the-vanguard.mp3",
+  "vol": 0.75,
+  "pool": [
+   "title"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 65.5
+ },
+ "hub": {
+  "file": "refectory-supper.mp3",
+  "vol": 0.6,
+  "pool": [
+   "hub",
+   "city"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 97.2
+ },
+ "orbit": {
+  "file": "vigil-of-the-stars.mp3",
+  "vol": 0.6,
+  "pool": [
+   "hub",
+   "orbit",
+   "transit",
+   "industrial",
+   "oceanic",
+   "alien"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 96.0
+ },
+ "wilderness_drift": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "orbit",
+   "village",
+   "temperate",
+   "city",
+   "industrial",
+   "wilderness",
+   "barren",
+   "desert",
+   "frozen",
+   "jungle"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 112.1
+ },
+ "village_hearth": {
+  "file": "harvest-blessing.mp3",
+  "vol": 0.6,
+  "pool": [
+   "hub",
+   "village",
+   "temperate"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 88.7
+ },
+ "desert_dusk": {
+  "file": "road-to-the-holy-dunes.mp3",
+  "vol": 0.6,
+  "pool": [
+   "wilderness",
+   "desert",
+   "volcanic",
+   "convoy"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 94.8
+ },
+ "frozen_glass": {
+  "file": "winter-matins.mp3",
+  "vol": 0.6,
+  "pool": [
+   "barren",
+   "frozen",
+   "oceanic"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 94.3
+ },
+ "alien_glow": {
+  "file": "relics-of-the-deep-green.mp3",
+  "vol": 0.6,
+  "pool": [
+   "volcanic",
+   "alien",
+   "jungle"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 93.4
+ },
+ "convoy_road": {
+  "file": "pilgrims-mule.mp3",
+  "vol": 0.6,
+  "pool": [
+   "transit",
+   "temperate",
+   "convoy"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 78.5
+ },
+ "tension": {
+  "file": "eyes-beyond-the-wall.mp3",
+  "vol": 0.6,
+  "pool": [
+   "tension",
+   "hostile_city"
+  ],
+  "tags": [
+   "calm"
+  ],
+  "len": 80.0
+ },
+ "hostile_city": {
+  "file": "ladders-to-the-wall.mp3",
+  "vol": 0.75,
+  "pool": [
+   "hostile_city"
+  ],
+  "tags": [
+   "combat",
+   "percussion"
+  ],
+  "len": 74.5
+ },
+ "combat": {
+  "file": "steel-and-psalm.mp3",
+  "vol": 0.75,
+  "pool": [
+   "combat"
+  ],
+  "tags": [
+   "combat",
+   "percussion"
+  ],
+  "len": 72.6
+ },
+ "combat_drums": {
+  "file": "anvil-of-the-bulwark.mp3",
+  "vol": 0.75,
+  "pool": [
+   "combat",
+   "ward_strike"
+  ],
+  "tags": [
+   "combat",
+   "percussion"
+  ],
+  "len": 77.9
+ },
+ "combat_foundry": {
+  "file": "the-last-charge.mp3",
+  "vol": 0.75,
+  "pool": [
+   "combat",
+   "space_battle"
+  ],
+  "tags": [
+   "combat",
+   "percussion"
+  ],
+  "len": 75.8
+ },
+ "ward_strike": {
+  "file": "broadside-te-deum.mp3",
+  "vol": 0.75,
+  "pool": [
+   "space_battle",
+   "ward_strike"
+  ],
+  "tags": [
+   "combat",
+   "percussion"
+  ],
+  "len": 72.8
+ },
+ "sting_victory": {
+  "file": "jingle-victory.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 6.4
+ },
+ "sting_cleared": {
+  "file": "jingle-order-kept.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 5.6
+ },
+ "sting_kia": {
+  "file": "jingle-fallen-brother.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 12.0
+ },
+ "sting_arrival": {
+  "file": "jingle-arrival.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 8.0
+ },
+ "sting_surrender": {
+  "file": "jingle-truce.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 10.9
+ },
+ "sting_defended": {
+  "file": "jingle-victory.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 6.4
+ },
+ "sting_registered": {
+  "file": "jingle-order-kept.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 5.6
+ },
+ "sting_treaty": {
+  "file": "jingle-truce.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 10.9
+ },
+ "sting_objective": {
+  "file": "jingle-order-kept.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 5.6
+ },
+ "sting_colony": {
+  "file": "jingle-arrival.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 8.0
+ },
+ "sting_den": {
+  "file": "jingle-order-kept.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 5.6
+ },
+ "sting_faction": {
+  "file": "jingle-truce.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 10.9
+ },
+ "sting_failed": {
+  "file": "jingle-defeat.mp3",
+  "vol": 0.7,
+  "rate": [
+   1,
+   1
+  ],
+  "len": 7.9
+ },
+ "space_battle": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "hub_rest": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "city_watch": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "tension_pulse": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "tension_stalk": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "space_battle_broadside": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "village_square": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "colony_dawn": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "hostile_city_siege": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "desert_mirage": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "frozen_aurora": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "alien_canopy": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "wilderness_ridge": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "city_curfew": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "hub_watch": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "orbit_vigil": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "tension_shadows": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "combat_breach": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "space_battle_lance": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "jungle_vines": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "jungle_night": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "oceanic_tides": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "oceanic_storm": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "volcanic_ember": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "volcanic_ash": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "temperate_meadow": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "temperate_pines": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "convoy_haul": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "hostile_city_lockdown": {
+  "file": "evening-prayer.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "combat_drive_layer": {
+  "file": "jingle-order-kept.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ },
+ "space_drive_layer": {
+  "file": "jingle-order-kept.mp3",
+  "vol": 0.6,
+  "pool": [
+   "dropknights_unused"
+  ],
+  "len": 112.1
+ }
+}

@@ -1,0 +1,52 @@
+{
+  "assets": [
+    {
+      "id": "dropknights.mod:kestrelHull",
+      "name": "Crusader Kestrel",
+      "description": "Crusader Kestrel",
+      "bbox": [
+        14,
+        3.6,
+        9
+      ],
+      "worlds": [
+        "units-friendly",
+        "space"
+      ],
+      "source": "module",
+      "placeholder": false
+    },
+    {
+      "id": "dropknights.mod:kestrelRamp",
+      "name": "Crusader Kestrel ramp",
+      "description": "Crusader Kestrel ramp",
+      "bbox": [
+        3,
+        0.2,
+        2.8
+      ],
+      "worlds": [
+        "units-friendly",
+        "space"
+      ],
+      "source": "module",
+      "placeholder": false
+    },
+    {
+      "id": "dropknights.mod:kestrelWreck",
+      "name": "Crusader Kestrel wreck",
+      "description": "Crusader Kestrel wreck",
+      "bbox": [
+        14,
+        3.6,
+        9
+      ],
+      "worlds": [
+        "units-friendly",
+        "space"
+      ],
+      "source": "module",
+      "placeholder": false
+    }
+  ]
+}

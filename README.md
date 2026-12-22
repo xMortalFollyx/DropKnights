@@ -1,0 +1,46 @@
+# DropKnights
+
+Your Dropnauts become crusader knights. Looks and sound only: weapons, equipment, classes, health and balance are the
+base game's own.
+
+- **Knights:** great helm with a brass cross, chainmail, white surcoat with red crosses, a sheathed sword for show.
+- **Drop Leader:** his own weathered plate, visored helm, green cloak and shoulder shield. Only leaders ever wear it.
+- **Ground Forces:** men-at-arms in quilted red and linen jacks, with three helmets and a shield or a pack. Colony
+  militia wear the same.
+- **Kestrel:** white hull and red crosses, with a matching ramp, wreck and menu pictures. Same size and performance.
+- **Title screen:** "Drop-Knights", with drop pods landing in the desert.
+- **Portraits:** the great helm, on one background colour per class.
+- **Names:** every Dropnaut is Sir Somebody, drawn at random from about 180 men's names. This covers campaigns started
+  with this mod; older saves keep their names.
+- **Voices:** every squad line in one deep, helmeted voice, pitched slightly differently per soldier.
+- **Music:** 16 original 2-bit songs and 6 short jingles. They replace every piece of the game's own music: title, hub,
+  orbit, travel, each kind of world, tension, enemy towns, ground combat, ship combat and the victory and defeat cues.
+
+Colonists, enemies and the Kestrel Light keep their normal look.
+
+## Install
+
+1. Put the `dropknights.mod` folder in the mods folder (Main menu > Mods > Open mods folder). Keep that exact
+   folder name: the game does not load the mod from a folder called anything else.
+2. Delete older copies (`xmortalfollyx.crusaders`, `xmortalfollyx.dropknights`) and turn off Imperial Dominion.
+3. Turn on DropKnights and allow Run code. The Drop Leader's armour, Kestrel, title art, portraits and names need it.
+4. Press Reload mods.
+
+## Source and licence
+
+Source: https://github.com/xMortalFollyx/DropKnights
+
+The mod's code, models, art and music are free software under the GNU General Public License, version 3 (see
+`LICENSE`). You may use, change and share them, as long as you share your version under the same licence.
+
+**Not covered by the GPL:** the files in `sfx/voice/knights`. They are the game's own squad recordings, reprocessed,
+and belong to KAL Foundry. DROPNAUTS and its name also belong to KAL Foundry.
+
+This is an unofficial fan mod. It is not made or endorsed by KAL Foundry.
+
+## In this repository
+
+- `dropknights.mod/`: the mod itself. Copy this folder into the game's mods folder.
+- `tools/music/`: the Python scripts that make the songs. From a folder holding the scripts and `dropknights.mod/`, run
+  `python3 songs.py` (needs numpy, scipy and ffmpeg). `march.py`, `chant.py` and `metal.py` make the first three songs.
+- `STEAM_DESCRIPTION.txt`: the Steam Workshop page text.
