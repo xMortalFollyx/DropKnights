@@ -7,6 +7,17 @@ const LEADER = 'leader';
 // soldier has one, forget the stored bodies and build theirs again.
 const movingArms = game => !game.ARMS || game.ARMS.rig === true;
 const tries = new WeakMap();
+
+// Swapping a body must also take the old one away. The game can leave it standing where the soldier was, frozen in
+// its last pose, while the real soldier walks off.
+function rebuild(game, u, world) {
+  const old = u.mesh, holder = old.parent;
+  game.setBody(u, u.bodyVariant || '', world);
+  if (u.mesh === old) return;
+  holder?.remove(old);
+  old.parent?.remove(old);
+}
+
 function thaw(game, world) {
   if (!world || !game.ARMS?.rig) return;
   const stuck = [...new Set([...(world.squad || []), ...(world.units || [])])].filter(u =>
@@ -15,9 +26,9 @@ function thaw(game, world) {
   game.bakeCacheResetForTest?.();
   for (const u of stuck) {
     tries.set(u, (tries.get(u) || 0) + 1);
-    const size = u.mesh.scale.clone(), was = u.body.g.scale.x;
-    game.setBody(u, u.bodyVariant || '', world);
-    if (u.kid && was) u.mesh.scale.copy(size);
+    const size = u.mesh.scale.clone();
+    rebuild(game, u, world);
+    if (u.kid) u.mesh.scale.copy(size);
   }
 }
 
@@ -55,7 +66,7 @@ export async function leaderArmour(api) {
       const next = { ...l, tint: i % 5, hair: Math.floor(i / 5) };
       if (pick(next, rows.length) !== want) continue;
       u.look = next;
-      if (u.body && u.mesh) game.setBody(u, u.bodyVariant || '', world);
+      if (u.body && u.mesh) rebuild(game, u, world);
       return;
     }
   }
