@@ -19,7 +19,7 @@ DropKnights turns your squad into crusader knights. It changes looks and sound o
 [h2]How to install[/h2]
 [olist]
 [*]Subscribe, then open [b]Main menu > Mods[/b].
-[*]Turn on [b]DropKnights[/b] and allow [b]Run code[/b]. The leader's armour, Kestrel, title screen, portraits and names need it.
+[*]Turn on [b]DropKnights[/b] and allow [b]Run code[/b]. The leader's armour, Kestrel, title screen, interface, music, portraits and names need it.
 [*]Press [b]Reload mods[/b].
 [/olist]
 

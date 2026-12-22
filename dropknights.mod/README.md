@@ -25,7 +25,7 @@ Colonists, enemies and the Kestrel Light keep their normal look.
 1. Put the `dropknights.mod` folder in the mods folder (Main menu > Mods > Open mods folder). Keep that exact
    folder name: the game does not load the mod from a folder called anything else.
 2. Delete older copies (`xmortalfollyx.crusaders`, `xmortalfollyx.dropknights`) and turn off Imperial Dominion.
-3. Turn on DropKnights and allow Run code. The Drop Leader's armour, Kestrel, title art, portraits and names need it.
+3. Turn on DropKnights and allow Run code. The Drop Leader's armour, Kestrel, title art, interface, music, portraits and names need it.
 4. Press Reload mods.
 
 ## Source and licence
