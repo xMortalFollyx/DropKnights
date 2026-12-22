@@ -9,6 +9,8 @@ base game's own.
   militia wear the same.
 - **Kestrel:** white hull and red crosses, with a matching ramp, wreck and menu pictures. Same size and performance.
 - **Title screen:** "Drop-Knights", with drop pods landing in the desert.
+- **Interface:** oak, parchment, gold and heraldic red, with pixel lettering and frames. Every button and panel works
+  and sits where it did. Health, hostile and warning colours are unchanged.
 - **Portraits:** the great helm, on one background colour per class.
 - **Names:** every Dropnaut is Sir Somebody, drawn at random from about 180 men's names. This covers campaigns started
   with this mod; older saves keep their names.
@@ -43,4 +45,5 @@ This is an unofficial fan mod. It is not made or endorsed by KAL Foundry.
 - `dropknights.mod/`: the mod itself. Copy this folder into the game's mods folder.
 - `tools/music/`: the Python scripts that make the songs. From a folder holding the scripts and `dropknights.mod/`, run
   `python3 songs.py` (needs numpy, scipy and ffmpeg). `march.py`, `chant.py` and `metal.py` make the first three songs.
+- `tools/ui/ui.py`: makes the interface style sheet, lettering and frames. It reads the game's own style sheets.
 - `STEAM_DESCRIPTION.txt`: the Steam Workshop page text.

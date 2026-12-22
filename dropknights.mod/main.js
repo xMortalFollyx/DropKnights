@@ -3,6 +3,7 @@ import { crusaderKestrel } from './kestrel.js';
 import { dropKnightsTitle } from './title.js';
 import { knightNames } from './names.js';
 import { leaderArmour } from './leader.js';
+import { medievalUI } from './ui.js';
 
 const ROLES = ['leader', 'rifleman', 'gunner', 'medic', 'engineer', 'recon'];
 
@@ -42,7 +43,7 @@ function portraits(api) {
 export default async function setup(api) {
   // Each part stands alone, so a game update that breaks one leaves the others working.
   const parts = { kestrel: crusaderKestrel };
-  if (typeof document !== 'undefined' && document.body) Object.assign(parts, { portraits, title: dropKnightsTitle, names: knightNames, leader: leaderArmour });
+  if (typeof document !== 'undefined' && document.body) Object.assign(parts, { portraits, title: dropKnightsTitle, names: knightNames, leader: leaderArmour, ui: medievalUI });
   for (const [name, run] of Object.entries(parts)) {
     try { await run(api); } catch (error) { api.warn(name + ': ' + error); }
   }

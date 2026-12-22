@@ -10,6 +10,7 @@ DropKnights turns your squad into crusader knights. It changes looks and sound o
 [*][b]Ground Forces:[/b] men-at-arms in quilted jacks, with three helmets and a shield or a pack.
 [*][b]Kestrel:[/b] white hull, red crosses. It flies the same as before.
 [*][b]Title screen:[/b] Templar drop pods landing in the desert.
+[*][b]Interface:[/b] oak, gold and heraldic red with medieval pixel lettering. Every button works and sits where it did.
 [*][b]Names:[/b] every Dropnaut is Sir Somebody, drawn at random from about 180 names.
 [*][b]Voices:[/b] every squad line in a deep, stoic, helmeted voice.
 [*][b]Music:[/b] 16 original 2-bit songs replace the whole standard soundtrack, from a tavern jig to a monks' choir to chiptune metal.
