@@ -19,6 +19,15 @@ P={'.':'...../...../...../...../...../.##../.##..',',':'...../...../...../...../
 '(':'...#./..#../.#.../.#.../.#.../..#../...#.',')':'.#.../..#../...#./...#./...#./..#../.#...','[':'..##./..#../..#../..#../..#../..#../..##.',']':'.##../..#../..#../..#../..#../..#../.##..','%':'##..#/##.#./...#./..#../.#.../.#.##/#..##','&':'.##../#..#./#.#../.#.../#.#.#/#..#./.##.#',"'":'..#../..#../...../...../...../...../.....','’':'..#../..#../.#.../...../...../...../.....','"':'.#.#./.#.#./...../...../...../...../.....',
 '·':'...../...../...../..#../...../...../.....','•':'...../...../.###./.###./.###./...../.....','×':'...../#...#/.#.#./..#../.#.#./#...#/.....','#':'.#.#./.#.#./#####/.#.#./#####/.#.#./.#.#.','*':'...../#.#.#/.###./#####/.###./#.#.#/.....','<':'...#./..#../.#.../#..../.#.../..#../...#.','>':'.#.../..#../...#./....#/...#./..#../.#...','_':'...../...../...../...../...../...../#####','~':'...../...../.#..#/#.##./...../...../.....','°':'.##../#..#./.##../...../...../...../.....','→':'...../..#../...#./#####/...#./..#../.....','$':'..#../.####/#.#../.###./..#.#/####./..#..','@':'.###./#...#/#.###/#.#.#/#.##./#..../.###.','|':'..#../..#../..#../..#../..#../..#../..#..'}
 for c,r in P.items():g(c,r)
+# clearer letters: open shapes, one even stroke, a small blackletter foot only where it does not confuse
+for c,r in {'A':'.###./##.##/##.##/#####/##.##/##.##/##.##','B':'####./##.##/##.##/####./##.##/##.##/####.','C':'.####/##.##/##.../##.../##.../##.##/.####','D':'####./##.##/##.##/##.##/##.##/##.##/####.',
+'E':'#####/##.../##.../####./##.../##.../#####','F':'#####/##.../##.../####./##.../##.../##...','G':'.####/##.../##.../##.##/##.##/##.##/.####','H':'##.##/##.##/##.##/#####/##.##/##.##/##.##','I':'##.../##.../##.../##.../##.../##.../##...',
+'J':'...##/...##/...##/...##/...##/##.##/.###.','K':'##.##/##.##/####./###../####./##.##/##.##','L':'##.../##.../##.../##.../##.../##.../####.','O':'.###./##.##/##.##/##.##/##.##/##.##/.###.','P':'####./##.##/##.##/##.##/####./##.../##...',
+'Q':'.###./##.##/##.##/##.##/##.##/.###./...##','R':'####./##.##/##.##/####./####./##.##/##.##','S':'.####/##.../##.../.###./...##/...##/####.','T':'#####/..##./..##./..##./..##./..##./..##.'.replace('..##.','.##..'),
+'U':'##.##/##.##/##.##/##.##/##.##/##.##/.###.','V':'##.##/##.##/##.##/##.##/##.##/.###./..#..','X':'##.##/##.##/.###./..#../.###./##.##/##.##','Y':'##.##/##.##/##.##/.###./..#../..#../..#..','Z':'#####/...##/..##./.##../##.../##.../#####',
+'M':'##...##/###.###/#######/##.#.##/##...##/##...##/##...##','N':'##..##/###.##/######/######/##.###/##..##/##..##','W':'##...##/##...##/##...##/##.#.##/#######/###.###/##...##','T':'######/..##../..##../..##../..##../..##../..##..',
+'0':'.###./##.##/##.##/##.##/##.##/##.##/.###.','1':'.##../###../.##../.##../.##../.##../####.','2':'.###./##.##/...##/..##./.##../##.../#####','3':'####./...##/...##/.###./...##/...##/####.','4':'...##/..###/.#.##/##.##/#####/...##/...##','5':'#####/##.../####./...##/...##/##.##/.###.',
+'6':'.###./##.../##.../####./##.##/##.##/.###.','7':'#####/...##/...##/..##./..##./.##../.##..','8':'.###./##.##/##.##/.###./##.##/##.##/.###.','9':'.###./##.##/##.##/.####/...##/...##/.###.'}.items():g(c,r)
 def tall(r):return [r[0],r[1],r[1],r[2],r[3],r[4],r[5],r[5],r[6]]
 def make(fn,fam,px,py,adv,up,low):
     U=1000;names=['.notdef','space'];cm={32:'space',0xa0:'space'};gl={};mt={}
@@ -26,11 +35,11 @@ def make(fn,fam,px,py,adv,up,low):
         p=TTGlyphPen(None);n=len(rows)
         for y,row in enumerate(rows):
             x=0
-            while x<5:
+            while x<len(row):
                 if row[x]=='#':
                     e=x
-                    while e<5 and row[e]=='#':e+=1
-                    a,b=x0+x*px,x0+e*px;lo,hi=(n-1-y)*py,(n-y)*py
+                    while e<len(row) and row[e]=='#':e+=1
+                    a,b=x0+x*px,x0+e*px;lo,hi=(n-1-y)*py-(6 if y<n-1 else 0),(n-y)*py
                     p.moveTo((round(a),round(lo)));p.lineTo((round(a),round(hi)));p.lineTo((round(b),round(hi)));p.lineTo((round(b),round(lo)));p.closePath();x=e
                 else:x+=1
         return p.glyph()
@@ -38,18 +47,15 @@ def make(fn,fam,px,py,adv,up,low):
     if 'Mono' not in fam:mt['space']=(round(adv*.6),0)
     x0=(adv-5*px)/2
     def add(code,rows):
-        n='u%04X'%code;names.append(n);cm[code]=n;gl[n]=draw(rows,x0);mt[n]=(adv,0)
+        n='u%04X'%code;names.append(n);cm[code]=n
+        used=[x for x in range(len(rows[0])) if any(r[x]=='#' for r in rows)];a,b=used[0],used[-1]+1
+        gl[n]=draw([r[a:b] for r in rows],px//2);mt[n]=((b-a)*px+round(px*1.3),0)
     for c,r in G.items():
         if c.isalpha():add(ord(c),up(r));add(ord(c.lower()),low(r))
         else:add(ord(c),up(r))
     names.append('thin');cm[0x2800]='thin';gl['thin']=TTGlyphPen(None).glyph();mt['thin']=(round(adv*.6),0)
     f=FontBuilder(U,isTTF=True);f.setupGlyphOrder(names);f.setupCharacterMap(cm);f.setupGlyf(gl);f.setupHorizontalMetrics({k:(v[0],0) for k,v in mt.items()});f.setupHorizontalHeader(ascent=930,descent=-240);f.setupNameTable({'familyName':fam,'styleName':'Regular'});f.setupOS2(sTypoAscender=930,sTypoDescender=-240,usWinAscent=930,usWinDescent=240);f.setupPost();f.save(OUT+fn)
-g('A','..#../.#.#./##..#/##..#/#####/##..#/##..#');g('I','.###./..#../..#../..#../..#../..#../.###.');g('H','##..#/##..#/##..#/#####/##..#/##..#/##..#');g('N','##..#/###.#/###.#/##.##/##.##/##..#/##..#')
-g('B','####./##..#/##..#/####./##..#/##..#/####.');g('D','####./##..#/##..#/##..#/##..#/##..#/####.');g('P','####./##..#/##..#/####./##.../##.../##...');g('R','####./##..#/##..#/####./##.#./##.#./##..#');g('S','.####/##..#/##.../.###./...##/#..##/####.')
-g('U','##..#/##..#/##..#/##..#/##..#/##..#/.###.');g('V','##..#/##..#/##..#/##..#/.#.#./.#.#./..#..');g('X','##..#/##..#/.#.#./..#../.#.#./##..#/##..#')
-g('L','##.../##.../##.../##.../##.../##..#/#####')
-make('head.ttf','DropKnights Blackletter',74,80,440,tall,lambda r:r)
-make('mono.ttf','DropKnights Mono',100,92,600,lambda r:r,lambda r:r)
+make('head.ttf','DropKnights Blackletter',72,80,440,tall,lambda r:r)
 # pixel frame, 9 slices: 2px pixels, ink edge, gold line, a stud in each corner
 K=(18,11,8,255);AU=(176,134,66,255);HI=(240,208,132,255);Z=(0,0,0,0)
 def frame(path,line,hi,n=14):
@@ -104,23 +110,31 @@ def toks(b):
 STEP='polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px))'
 T='body.theme-v1:not(.menu-home)'
 E=T+':not(#_)'
-css=f'''/* DropKnights interface. Colours, borders and lettering only: no layout, no hidden controls, no behaviour.
+BIG=[]
+for m in re.finditer(r'([^{}]+)\{([^{}]*var\(--font-head\)[^{}]*)\}',CSS):
+    z=re.search(r'font-size:([^;}]+)',m[2]) or re.search(r'font:([^;}]+)',m[2]);z=z[1] if z else ''
+    px=re.search(r'(?<![\w-])(\d+(?:\.\d+)?)px',z);n=float(px[1]) if px else 0
+    if n>=18 or re.search(r'--fs-(display|h1|title|h2)\b',z):BIG.append(m[1].strip())
+BIG=[x for x in BIG if not x.startswith('@') and '%' not in x]
+print(len(BIG),'title styles')
+LAB=''.join(re.sub(r'font-family:[^;]+','font-family:"DropKnights Label"',re.sub(r'url\([^)]*/([^/)]+\.woff2)\)',r'url(\1)',x))+'\n' for x in re.findall(r'@font-face\{font-family:Barlow Condensed;[^}]*\}',CSS))
+LAB+=''.join('@font-face{font-family:"DropKnights Label";font-weight:%d;src:url(../font.ttf);unicode-range:U+2800}\n'%w for w in(500,600,700))
+css=LAB+f'''/* DropKnights interface. Colours, borders and lettering only: no layout, no hidden controls, no behaviour.
    Health, hostile, warning and critical colours stay the game's own, so colour-blind settings still work. */
 @font-face{{font-family:"DropKnights Blackletter";src:url(head.ttf);font-weight:100 900}}
-@font-face{{font-family:"DropKnights Mono";src:url(mono.ttf);font-weight:100 900}}
-:root:root,:root body{{{toks(root)};--font-head:"DropKnights Blackletter","Barlow Condensed","Arial Narrow",sans-serif;--font-mono:"DropKnights Mono","JetBrains Mono",Consolas,monospace}}
+:root:root,:root body{{{toks(root)};--font-head:"DropKnights Label","Barlow Condensed","Arial Narrow",sans-serif;--text-2:#f1e2bf;--text-3:#d8bf90;--text-4:#ab8b5c}}
 {T}{{{toks(theme)};
---plate-brush:{DI};--plate-face:linear-gradient(var(--gm-2),var(--gm-2));--module-face:linear-gradient(var(--gm-1),var(--gm-1));--well-fill:linear-gradient(var(--gm-0),var(--gm-0));
+--plate-brush:none;--plate-face:linear-gradient(var(--gm-2),var(--gm-2));--module-face:linear-gradient(var(--gm-1),var(--gm-1));--well-fill:linear-gradient(var(--gm-0),var(--gm-0));
 --btn-face:linear-gradient(180deg,var(--gm-4) 0 60%,var(--gm-3) 60%);--btn-face-hi:linear-gradient(180deg,var(--gm-5) 0 60%,var(--gm-4) 60%);--key-face:linear-gradient(180deg,var(--gm-5) 0 60%,var(--gm-3) 60%);
 --btn-primary-face:linear-gradient(180deg,var(--amber-hi) 0 50%,var(--amber) 50%);--btn-primary-hi:linear-gradient(180deg,#ffe6ac 0 50%,var(--amber-hi) 50%);--cap-active:linear-gradient(180deg,var(--amber-hi) 0 50%,var(--amber) 50%);--cap-ice:linear-gradient(180deg,var(--ice-hi) 0 50%,var(--ice) 50%);
---r-key:0;--cloth:#5c1216;--cloth-lo:#3f0b0f}}
+--r-key:0;--t1:#fff6e0;--t2:#f1e2bf;--t3:#d8bf90;--t4:#ab8b5c;--cloth:#5c1216;--cloth-lo:#3f0b0f}}
 {E} :is(.ui-bar,.ui-panel,.ui-banner,.ui-trk,.hud-dock__top,.hud-dock__body,.hud-tile,.hud-otile,.ui-btn,.ui-seg,.ui-tab,.hud-dock__findbtn,kbd,.ui-kbd,.spk){{border-radius:0}}
 /* top bar: a heraldic cloth with a gold hem */
 {E} .ui-bar{{background:{DR},linear-gradient(180deg,var(--cloth) 0 70%,var(--cloth-lo) 70%);box-shadow:inset 0 -2px 0 #b08642,0 2px 0 #120b08}}
 /* panels: oak boards in a studded pixel frame */
-{E} :is(.ui-panel,.ui-trk){{background:{DI},var(--gm-1);clip-path:{STEP};border-image:{FG} 8 / 8px stretch;border-style:solid}}
+{E} :is(.ui-panel,.ui-trk){{background:var(--gm-1);clip-path:{STEP};border-image:{FG} 8 / 8px stretch;border-style:solid}}
 {E} #buildbar{{--hud-dk-r:0px;--hud-dk-rc:0px}}
-{E} :is(.hud-dock__top,.hud-dock__body,#buildbar .hud-dock__grp--ops){{background-image:{DI};background-color:var(--gm-1);border-image:{FG} 8 / 8px stretch}}
+{E} :is(.hud-dock__top,.hud-dock__body,#buildbar .hud-dock__grp--ops){{background-image:none;background-color:var(--gm-1);border-image:{FG} 8 / 8px stretch}}
 {E} .ui-panel>.ui-panel__head{{background:{DR},var(--cloth-lo);box-shadow:inset 0 -2px 0 #7a5a2e}}
 {E} .ui-panel__head :is(.ui-panel__title,h2,h3,b){{color:var(--amber-hi)}}
 /* tiles and buttons: flat blocks with a lit top edge */
@@ -130,4 +144,5 @@ css=f'''/* DropKnights interface. Colours, borders and lettering only: no layout
 {E} .ui-btn--ghost:not(.ui-bar .ui-btn):not(.is-active):not(.is-on):hover:not(:disabled){{background:var(--gm-5)}}
 {E} :is(.hud-con,.hud-inb){{background-image:none;background-color:var(--gm-2)}}
 '''
+css+='/* titles and menus */\n'+'\n'.join(x+'{font-family:"DropKnights Blackletter","Barlow Condensed","Arial Narrow",sans-serif}' for x in BIG)+'\n'
 open(OUT+'ui.css','w').write(css);print(len(css))

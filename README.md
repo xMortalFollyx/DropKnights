@@ -9,7 +9,7 @@ base game's own.
   militia wear the same.
 - **Kestrel:** white hull and red crosses, with a matching ramp, wreck and menu pictures. Same size and performance.
 - **Title screen:** "Drop-Knights", with drop pods landing in the desert.
-- **Interface:** oak, parchment, gold and heraldic red, with pixel lettering and frames. Every button and panel works
+- **Interface:** oak, parchment, gold and heraldic red, with pixel titles and frames and clear, plain small text. Every button and panel works
   and sits where it did. Health, hostile and warning colours are unchanged.
 - **Portraits:** the great helm, on one background colour per class.
 - **Names:** every Dropnaut is Sir Somebody, drawn at random from about 180 men's names. This covers campaigns started
@@ -36,7 +36,8 @@ The mod's code, models, art and music are free software under the GNU General Pu
 `LICENSE`). You may use, change and share them, as long as you share your version under the same licence.
 
 **Not covered by the GPL:** the files in `sfx/voice/knights`. They are the game's own squad recordings, reprocessed,
-and belong to KAL Foundry. DROPNAUTS and its name also belong to KAL Foundry.
+and belong to KAL Foundry. The Barlow Condensed font in `ui` is under the SIL Open Font License (see `ui/OFL.txt`).
+DROPNAUTS and its name also belong to KAL Foundry.
 
 This is an unofficial fan mod. It is not made or endorsed by KAL Foundry.
 
