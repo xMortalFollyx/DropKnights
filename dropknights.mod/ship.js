@@ -59,7 +59,23 @@ function crosses(view) {
   view.ship.add(mesh);
 }
 
-export function crusaderShip() {
+// Both sides fly the same strike craft in a space fight. The enemy's have a warm engine glow, so
+// those get the game's own look back and only yours are white.
+const SHARED = /^prop:(scFighter|scBomber|dropGunshipVtol)$/;
+function enemyCraft(models, root) {
+  root.traverse(mesh => {
+    if (!mesh.isMesh || !SHARED.test(mesh.name) || mesh.userData.dropknights) return;
+    const glow = [...(mesh.parent?.children || []), ...mesh.children].find(m => m !== mesh && m.material?.color && m.material.transparent);
+    if (!glow) return;
+    mesh.userData.dropknights = true;
+    if (glow.material.color.getHex() !== 0xff8a5a) return;
+    const old = models.build(models.plain(SHARED.exec(mesh.name)[1]));
+    mesh.geometry = old.geometry;
+    mesh.material = old.material;
+  });
+}
+
+export function crusaderShip(api, models) {
   const turn = globalThis.__dropKnightsShip = {}, swaps = new Map();
   let names = null, namesFor = null;
   // The game's materials by object, so a ship look chosen by the player is found too.
@@ -103,7 +119,7 @@ export function crusaderShip() {
     crosses(view);
   }
 
-  let next = 0;
+  let next = 0, foes = 0;
   const step = now => {
     if (globalThis.__dropKnightsShip !== turn) return;
     requestAnimationFrame(step);
@@ -111,6 +127,7 @@ export function crusaderShip() {
     if (!view?.ship || director.active !== view) return;
     const badge = view.ship.getObjectByName('dropknights:crosses');
     if (badge) badge.visible = Object.values(view.deck?.roofs || {}).every(roof => roof.visible);
+    if (models && now >= foes) { foes = now + 200; try { let top = view.ship; while (top.parent) top = top.parent; enemyCraft(models, top); } catch { foes = now + 10000; } }
     if (now < next) return;
     next = now + 700;
     try { paint(view); } catch { next = now + 10000; }

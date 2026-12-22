@@ -25,7 +25,8 @@ base game's own.
   orbit, travel, each kind of world, tension, enemy towns, ground combat, ship combat and the victory and defeat cues.
 
 Enemies keep their normal look, also when they drive a vehicle you can own. Neutral towns share some of your buildings
-and props, so those look medieval too. Wrecks, map scenery and the small ship diagram in the hull panel are unchanged.
+and props, so those look medieval too. Wrecks, map scenery, event pictures and the small ship diagram in the hull panel
+are unchanged.
 
 ## Install
 

@@ -11,6 +11,12 @@ import { rightSongs } from './music.js';
 
 const ROLES = ['leader', 'rifleman', 'gunner', 'medic', 'engineer', 'recon'];
 
+const PICTURES = {
+  'kestrel heavyLander cargoShuttle tiltrotor gunship fighter bomber': ['iso', 'top'],
+  'buggy apc tank walker bike truck spg aaHalftrack hoverSled snowCrawler arch dozer ambulance colonyTechnical militiaWalker picketWalker bastionWalker': ['iso', 'side'],
+  'inf-rifle inf-heavy inf-antitank inf-marksman inf-medic inf-engineer': ['iso']
+};
+
 function portraits(api) {
   const url = role => 'url("' + api.url + 'portraits/' + role + '.png")';
 
@@ -19,9 +25,9 @@ function portraits(api) {
   cards.textContent = ROLES.map(role =>
     'img.dz-art__i[src*="crew/' + role + '.png"]{content:' + url(role) + '}').join('\n');
 
-  // The ship menus show the Kestrel as two drawings.
-  for (const view of ['iso', 'top'])
-    cards.textContent += '\nimg[src*="vdeck/kestrel-' + view + '.png"]{content:' + url('kestrel-' + view) + '}';
+  // The ship menus show every vehicle and craft as fixed pictures, so each has its own new one here.
+  for (const [names, views] of Object.entries(PICTURES)) for (const name of names.split(' ')) for (const view of views)
+    cards.textContent += '\nimg[src*="vdeck/' + name + '-' + view + '.png"]{content:url("' + api.url + 'pictures/' + name + '-' + view + '.png")}';
 
   // Small pixel portraits are shared with Ground Forces, so pick out the squad by id.
   const small = document.createElement('style');
@@ -49,7 +55,8 @@ export default async function setup(api) {
   const parts = { kestrel: crusaderKestrel };
   // The background model builder has no page, and nothing to draw the new paint on.
   if (typeof document !== 'undefined' && document.body) Object.assign(parts, { remaster, ship: crusaderShip, portraits, title: dropKnightsTitle, names: knightNames, leader: leaderArmour, militia: militiaArmour, ui: medievalUI, music: rightSongs });
+  const done = {};
   for (const [name, run] of Object.entries(parts)) {
-    try { await run(api); } catch (error) { api.warn(name + ': ' + error); }
+    try { done[name] = await run(api, done.remaster); } catch (error) { api.warn(name + ': ' + error); }
   }
 }

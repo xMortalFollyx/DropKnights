@@ -148,6 +148,7 @@ export function choose(id, tile) {
   if (war && /(canopy|cockpit|whl|hub|fuse)/i.test(tile)) return /fuse/i.test(tile) ? 'white' : /canopy|cockpit/i.test(tile) ? null : 'dark';
   if (/(Ramps?|RampFE|Doors)$/.test(id) && /^(tread|deck|plate|door|grip|olive|hull|panel)/i.test(tile)) return 'iron';
   if (/^(veh|craft)/.test(id) && tile === 'face') return 'dark';
+  if (id === 'vehBuggy' && tile === 'tub') return 'white';
   if (/FuelBladder|FuelDepot/.test(id) && /(rubber|bladder|berm)/i.test(tile)) return 'linen';
   if (/Pad$/.test(id) && /^(deck|plate|mat|pad|face|panel|cent|corner|edge|plain|l[A-Z]$|stage)/i.test(tile)) return 'flag';
   if (id === 'fobHesco' && /mesh|cage|wire/i.test(tile)) return 'keep';
@@ -372,7 +373,7 @@ function original(base, id) {
 
 // Models that are always the player's side, or the towns'.
 const OURS = `
-fobBarrier fobSandbags fobWall fobGate fobTurret fobCannonTurretBase fobCannonTurretHead fobMortarTurretBase
+scFighter scBomber dropGunshipVtol fobBarrier fobSandbags fobWall fobGate fobTurret fobCannonTurretBase fobCannonTurretHead fobMortarTurretBase
 fobMortarTurretHead fobAaTurretBase fobAaTurretHead fobSamSiteBase fobMeteorTurretHead fobWatchtower fobRadar
 fobAmmoDepot fobTent fobGenerator fobSolarField fobBattery fobContainer fobMedTent fobRepairBay fobCommsUplink
 fobExtractor fobWorkshop fobFuelDepot fobCrane fobLandingPad fobMulePad deepDrillRig colonyAirbase fobShipPad
@@ -459,9 +460,6 @@ feTheoCapitalFront feTheoCapitalHall feTheoCapitalSides feTheoCapitalTower feThe
 feTheoLandmarkHall feTheoLandmarkTower feTheoTempleDome feTheoTempleHalfDomes feTheoTempleHall
 feTheoTemplePortal feTheoTempleSpires`.trim().split(/\s+/);
 
-// Enemy strike craft fly these in space, so only the player's own rows change.
-const SPLIT = { scFighter: ['fighter'], scBomber: ['bomber'], dropGunshipVtol: ['gunship', 'k1llMurda'] };
-
 // The game builds models ahead of time in a background worker, which only knows the originals.
 // Requests for ours are answered here instead, in idle moments.
 function answerWorker(F, ours) {
@@ -510,12 +508,12 @@ export async function remaster(api) {
   if (!F) { api.warn('remaster: the model builder was not found, so models keep their normal look'); return; }
   const [plans] = await Promise.all([fetch(api.url + 'dress.json').then(r => r.json()), F.ensureAllRecipes()]);
   const base = new Map();
-  for (const id of [...OURS, ...Object.keys(SPLIT)]) { const recipe = F.getRecipe(id); if (recipe) base.set(id, recipe); }
+  for (const id of OURS) { const recipe = F.getRecipe(id); if (recipe) base.set(id, recipe); }
   const own = id => api.id + ':' + id, plain = id => own('plain_' + id);
 
   // Enemies keep the originals wherever a table lets them have their own row.
   const kept = new Set(), keep = value => {
-    if (typeof value !== 'string' || !base.has(value) || SPLIT[value]) return value;
+    if (typeof value !== 'string' || !base.has(value)) return value;
     if (!kept.has(value)) { kept.add(value); api.registerRecipe(plain(value), original(base.get(value), plain(value))); }
     return plain(value);
   };
@@ -528,31 +526,33 @@ export async function remaster(api) {
     if (!/^raider/.test(key)) continue;
     const change = {};
     if (keep(row.prop) !== row.prop) change.prop = keep(row.prop);
-    for (const part of ['turret', 'gunPart']) if (row[part]?.prop && keep(row[part].prop) !== row[part].prop) change[part] = { prop: keep(row[part].prop) };
+    for (const part of ['turret', 'gunPart']) {
+      if (!row[part]?.prop || keep(row[part].prop) === row[part].prop) continue;
+      // Some enemy rows hold the very same turret as the player's row, so give the enemy its own first.
+      try { row[part] = { ...row[part] }; } catch { continue; }
+      if (part === 'gunPart') row[part].prop = keep(row[part].prop);
+      else change[part] = { prop: keep(row[part].prop) };
+    }
     if (Object.keys(change).length) enemies[key] = change;
   }
   patch('VEHICLES', enemies);
   const army = {};
   for (const [key, row] of Object.entries(api.getTable('ENEMY_VEHICLES') || {})) {
     const change = {};
+    if (row.props) try { row.props = { ...row.props }; } catch { continue; }
     for (const [part, prop] of Object.entries(row.props || {})) if (keep(prop) !== prop) change[part] = keep(prop);
     if (Object.keys(change).length) army[key] = { props: change };
   }
   patch('ENEMY_VEHICLES', army);
   if (api.getTable('CAMP_PROPS')?.enemyBunker === 'enemyBunker') patch('CAMP_PROPS', { enemyBunker: keep('enemyBunker') });
 
-  const craft = {};
-  for (const [id, rows] of Object.entries(SPLIT)) {
-    if (!base.has(id)) continue;
-    api.registerRecipe(own(id), remade(base.get(id), own(id), plans[id], api.warn));
-    for (const row of rows) if (api.getTable('CRAFT')?.[row]?.prop === id) craft[row] = { prop: own(id) };
-  }
-  patch('CRAFT', craft);
+  // In space both sides fly the same strike craft, so ship.js hands the enemy's back their own look.
+  for (const id of ['scFighter', 'scBomber', 'dropGunshipVtol']) keep(id);
 
   const ours = new Set(OURS.filter(id => base.has(id)));
-  for (const id of Object.keys(SPLIT)) if (base.has(id)) ours.add(own(id));
   for (const id of kept) ours.add(plain(id));
   for (const id of ['kestrelHull', 'kestrelRamp', 'kestrelWreck']) ours.add(own(id));
   answerWorker(F, ours);
   for (const id of ours) if (base.has(id)) F.registerRecipe(id, remade(base.get(id), id, plans[id], api.warn));
+  return { build: id => F.buildProp(id), plain };
 }
