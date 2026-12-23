@@ -6,7 +6,7 @@ DropKnights turns your squad into crusader knights. It changes looks and sound o
 [h2]What you get[/h2]
 [list]
 [*][b]Knights:[/b] great helms, chainmail and white surcoats with red crosses.
-[*][b]Drop Leader:[/b] his own weathered plate, visored helm, green cloak and shoulder shield. Nobody else wears it.
+[*][b]Drop Leaders:[/b] five different armours: Crowned Marshal, Lionheart, Winged Warden, Pilgrim Captain and Shieldbearer. Each leader is given one and keeps it. Nobody else wears them.
 [*][b]Ground Forces:[/b] men-at-arms in quilted jacks, with three helmets and a shield or a pack.
 [*][b]Colonists:[/b] peasants in tunics, gowns, hoods and straw hats. Militia wear the same harness as your Ground Forces.
 [*][b]Buildings:[/b] every one redone in stone, oak, slate and red tile, with battlements, banners and crosses.

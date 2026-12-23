@@ -1,5 +1,5 @@
-// The Drop Leader's own armour. The game deals squad outfits out at random, so this checks
-// every Dropnaut: leaders always wear theirs, and nobody else ever does.
+// The Drop Leaders' own armours, five of them. The game deals squad outfits out at random, so this checks
+// every Dropnaut: a leader always wears one of these, and nobody else ever does.
 const LEADER = 'leader';
 
 // Arms only move once the game's combat module has loaded. A body built before that has its arms fixed in one
@@ -42,29 +42,52 @@ export async function soldiers() {
   return parts.find(p => p && typeof p === 'object' && typeof p.setBody === 'function' && typeof p.lookFor === 'function') || null;
 }
 
+// Which of the armours a leader wears. It hangs on his name, so he keeps it for the whole campaign.
+export const VARIANTS = ['marshal', 'lionheart', 'warden', 'pilgrim', 'shieldbearer'];
+export function variantOf(u) {
+  let h = 2166136261;
+  for (const c of String(u?.name || u?.id || '')) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return ((h ^ (h >>> 13)) >>> 0) % VARIANTS.length;
+}
+
 export async function leaderArmour(api) {
   const game = await soldiers();
   // Without a way to pick who wears it, leave it out: the leader stays a knight like the rest.
   if (!game) return api.warn('leader armour: this version of the game is not supported yet');
   // A reload starts this file again: the older copy must stop, or the two would undo each other.
   const turn = globalThis.__dropKnightsLeader = {};
-  const { id, outfit } = await (await fetch(api.url + 'leader.json')).json();
-  api.patchTable({ table: 'OUTFITS', add: { [id]: outfit } });
-  const knight = api.id + ':knight';
+  const { variants } = await (await fetch(api.url + 'leader.json')).json();
+  const ids = variants.map(v => api.id + ':leader_' + v.name), knight = api.id + ':knight';
+  for (const [i, v] of variants.entries()) api.patchTable({ table: 'OUTFITS', add: { [ids[i]]: v.outfit } });
 
-  // The game picks from the squad's outfits with this sum over a soldier's features.
-  const pick = (l, n) => (l.skin + l.hair * 3 + l.cloth * 5 + l.head * 7 + l.tint) % n;
+  // The game picks from the squad's outfits with this sum over a soldier's features. A normal soldier never adds
+  // up to more than about 120, so the list is made long: ordinary armour up to START, the leaders' beyond it.
+  const START = 200, sum = l => l.skin + l.hair * 3 + l.cloth * 5 + l.head * 7 + l.tint;
+  const boot = performance.getEntriesByType('resource').map(e => e.name).find(u => /\/assets\/boot-[\w-]+\.js(\?|$)/.test(u));
+  const lists = boot && Object.values(await import(boot)).find(p => p && typeof p === 'object' && Array.isArray(p.dropnaut) && p.dropnaut.some(r => r?.id === ids[0]));
+  if (!lists) return api.warn('leader armour: the outfit list was not found');
+  function arrange() {
+    const list = lists.dropnaut;
+    if (list.length === START * 2 && list[START]?.id === ids[0]) return;
+    const rows = [...new Map(list.map(r => [r.id, r])).values()], leaders = ids.map(id => rows.find(r => r.id === id));
+    if (leaders.some(r => !r)) return;
+    const others = rows.filter(r => !ids.includes(r.id));
+    if (!others.length) return;
+    others.sort((a, b) => (b.id === knight) - (a.id === knight));
+    lists.dropnaut = Array.from({ length: START * 2 }, (_, i) => i < START ? others[i % others.length] : leaders[(i - START) % leaders.length]);
+  }
+  arrange();
+
   function dress(u, world) {
     const l = u?.look;
     if (!l || l.kind !== 'dropnaut' || u.side !== 'friendly') return;
-    const rows = Object.entries(api.getTable('OUTFITS')).filter(([, row]) => row.squad?.includes('dropnaut')).map(([key]) => key);
-    const mine = rows.indexOf(id), now = pick(l, rows.length);
-    const want = u.role === LEADER ? mine : now === mine ? Math.max(0, rows.indexOf(knight)) : now;
-    if (now === want || mine < 0) return;
-    // Hair and eye tint never show under a helm, so change those until the sum fits.
-    for (let i = 0; i < 25; i++) {
-      const next = { ...l, tint: i % 5, hair: Math.floor(i / 5) };
-      if (pick(next, rows.length) !== want) continue;
+    const now = sum(l), leads = u.role === LEADER, mine = variantOf(u);
+    if (leads ? now >= START && (now - START) % ids.length === mine : now < START) return;
+    const plain = l.dropknightsHead ?? l.head;
+    // Every armour has one head, so a high head number changes nothing but the sum.
+    for (let head = leads ? 30 : plain; head < 45; head++) {
+      const next = { ...l, head, dropknightsHead: plain }, total = sum(next);
+      if (leads && (total < START || (total - START) % ids.length !== mine)) continue;
       u.look = next;
       if (u.body && u.mesh) rebuild(game, u, world);
       return;
@@ -74,6 +97,7 @@ export async function leaderArmour(api) {
   let current = null;
   const inspect = world => {
     if (globalThis.__dropKnightsLeader !== turn || !movingArms(game)) return;
+    arrange();
     for (const u of world?.squad || []) dress(u, world);
     thaw(game, world);
   };

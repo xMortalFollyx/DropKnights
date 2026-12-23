@@ -4,7 +4,7 @@ Your Dropnauts become crusader knights. Looks and sound only: weapons, equipment
 base game's own.
 
 - **Knights:** great helm with a brass cross, chainmail, white surcoat with red crosses, a sheathed sword for show.
-- **Drop Leader:** his own weathered plate, visored helm, green cloak and shoulder shield. Only leaders ever wear it.
+- **Drop Leaders:** five different armours: Crowned Marshal, Lionheart, Winged Warden, Pilgrim Captain and Shieldbearer. Each leader is given one and keeps it. Nobody else wears them.
 - **Ground Forces:** men-at-arms in quilted red and linen jacks, with three helmets and a shield or a pack. Colony
   militia wear the same, and so do colonists while they are called up to a militia post.
 - **Colonists:** peasants in tunics, gowns, hoods, straw hats and aprons. Six kinds of dress and no armour.

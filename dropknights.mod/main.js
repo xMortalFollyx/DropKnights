@@ -2,7 +2,7 @@
 import { crusaderKestrel } from './kestrel.js';
 import { dropKnightsTitle } from './title.js';
 import { knightNames } from './names.js';
-import { leaderArmour } from './leader.js';
+import { leaderArmour, variantOf, VARIANTS } from './leader.js';
 import { militiaArmour } from './militia.js';
 import { crusaderShip } from './ship.js';
 import { squireCrew } from './squires.js';
@@ -37,17 +37,22 @@ function portraits(api) {
   const recruits = ROLES.map(role =>
     rule('canvas.dz-pt[data-portrait^="c:"][data-portrait$=":' + role + '"]', role));
   small.textContent = recruits.join('\n');
-  document.head.append(cards, small);
+  const lead = document.createElement('style');
+  document.head.append(cards, small, lead);
 
   let last = '';
   api.registerSystem({ name: 'portraits', every: 0.5, update(game) {
     const squad = (game?.squad || []).filter(u =>
       u?.id != null && !u.militia && !u.groundForces && !u.civilian && ROLES.includes(u.role));
-    const key = squad.map(u => u.id + u.role).join();
+    const face = u => u.role === 'leader' ? 'leader-' + VARIANTS[variantOf(u)] : u.role;
+    const key = squad.map(u => u.id + face(u)).join();
     if (key === last) return;
     last = key;
     small.textContent = recruits.concat(squad.map(u =>
-      rule('canvas.dz-pt[data-portrait="u' + CSS.escape(String(u.id)) + '"]', u.role))).join('\n');
+      rule('canvas.dz-pt[data-portrait="u' + CSS.escape(String(u.id)) + '"]', face(u)))).join('\n');
+    // The game has one large leader picture, so it shows the leader you have with you.
+    const leader = squad.find(u => u.role === 'leader');
+    if (leader) lead.textContent = 'img.dz-art__i[src*="crew/leader.png"]{content:' + url(face(leader)) + '}';
   } });
 }
 
