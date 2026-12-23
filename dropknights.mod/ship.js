@@ -77,11 +77,10 @@ function enemyCraft(models, root) {
 
 export function crusaderShip(api, models) {
   const turn = globalThis.__dropKnightsShip = {}, swaps = new Map();
-  let names = null, namesFor = null;
-  // The game's materials by object, so a ship look chosen by the player is found too.
+  // The game's materials by object. It makes new ones when a campaign loads or the ship's style changes, so look
+  // them up every time. Room styles also carry their own copies, which are known by name.
   const known = view => {
-    if (namesFor === view && names.size) return names;
-    names = new Map(); namesFor = view;
+    const names = new Map();
     for (const set of [view.M, view.MS, view.MI, view.X]) for (const key in set || {})
       if ((OUTSIDE[key] || INSIDE[key]) && set[key]?.isMaterial) names.set(set[key], key);
     return names;
@@ -102,16 +101,27 @@ export function crusaderShip(api, models) {
     return set[id] = to;
   };
 
+  // A material the lists do not hold can still be one of the game's: styled copies carry the name, plain ones the colour.
+  const HEX = { 0x626d72: 'metal', 0x303a42: 'metalDark', 0xa16b4d: 'metalRust', 0x626b50: 'olive' };
+  const guess = m => {
+    if (!m?.isMaterial || m.userData.dropknights) return null;
+    const named = /^ship:(\w+):/.exec(m.name || '')?.[1];
+    if (named && (OUTSIDE[named] || INSIDE[named])) return named;
+    return m.isMeshLambertMaterial && m.map && m.color ? HEX[m.color.getHex()] || null : null;
+  };
+
+  let told = false;
   function paint(view) {
     const list = known(view), outer = new Set([view.ship, view.hullRoot, view.slotRoot, view.hull?.tail]), roofs = new Set(Object.values(view.deck?.roofs || {}));
     const walk = (object, inside) => {
       for (const child of object.children) {
         const within = roofs.has(child) ? 'roof' : inside === 'roof' ? inside : outer.has(child) || child.name === 'bowGun' || /^merge:(hull|ext)/.test(child.name) ? false : child.isMesh ? inside : object === view.ship ? true : inside;
-        if (child.isMesh && child.material) {
-          const trade = m => list.has(m) ? swap(m, list.get(m), within) : m;
-          if (Array.isArray(child.material)) { if (child.material.some(m => list.has(m))) child.material = child.material.map(trade); }
-          else if (list.has(child.material)) child.material = trade(child.material);
-        }
+        // One odd object must not stop the rest of the ship from being painted.
+        if (child.isMesh && child.material) try {
+          const trade = m => { const key = list.get(m) || guess(m); return key ? swap(m, key, within) : m; };
+          const now = child.material, then = Array.isArray(now) ? now.map(trade) : trade(now);
+          if (Array.isArray(now) ? then.some((m, i) => m !== now[i]) : then !== now) child.material = then;
+        } catch (error) { if (!told) { told = true; api.warn('ship: ' + error); } }
         if (child.children.length) walk(child, within);
       }
     };
@@ -130,7 +140,7 @@ export function crusaderShip(api, models) {
     if (models && now >= foes) { foes = now + 200; try { let top = view.ship; while (top.parent) top = top.parent; enemyCraft(models, top); } catch { foes = now + 10000; } }
     if (now < next) return;
     next = now + 700;
-    try { paint(view); } catch { next = now + 10000; }
+    try { paint(view); } catch (error) { next = now + 5000; if (!told) { told = true; api.warn('ship: ' + error); } }
   };
   requestAnimationFrame(step);
 }

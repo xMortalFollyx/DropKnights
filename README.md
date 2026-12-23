@@ -13,6 +13,7 @@ base game's own.
 - **Vehicles and craft:** tanks, walkers, trucks, guns, drones, landers, shuttles, gunships, fighters and bombers in
   white enamel with red crosses. Civilian cars are oak wagons.
 - **Mothership:** white and stone hull with a great red cross, stone rooms, oak fittings.
+- **Ship's crew:** squires in mail and short tabards, dyed by the job they do. Officers and medics wear white with a red cape.
 - **Kestrel:** white hull and red crosses, with a matching ramp, wreck and menu pictures. Same size and performance.
 - **Title screen:** "Drop-Knights", with drop pods landing in the desert.
 - **Interface:** oak, parchment, gold and heraldic red, with pixel titles and frames and clear, plain small text. Every button and panel works

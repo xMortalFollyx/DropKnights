@@ -5,6 +5,7 @@ import { knightNames } from './names.js';
 import { leaderArmour } from './leader.js';
 import { militiaArmour } from './militia.js';
 import { crusaderShip } from './ship.js';
+import { squireCrew } from './squires.js';
 import { medievalUI } from './ui.js';
 import { remaster } from './remaster.js';
 import { rightSongs } from './music.js';
@@ -54,7 +55,7 @@ export default async function setup(api) {
   // Each part stands alone, so a game update that breaks one leaves the others working.
   const parts = { kestrel: crusaderKestrel };
   // The background model builder has no page, and nothing to draw the new paint on.
-  if (typeof document !== 'undefined' && document.body) Object.assign(parts, { remaster, ship: crusaderShip, portraits, title: dropKnightsTitle, names: knightNames, leader: leaderArmour, militia: militiaArmour, ui: medievalUI, music: rightSongs });
+  if (typeof document !== 'undefined' && document.body) Object.assign(parts, { remaster, ship: crusaderShip, portraits, title: dropKnightsTitle, names: knightNames, leader: leaderArmour, militia: militiaArmour, squires: squireCrew, ui: medievalUI, music: rightSongs });
   const done = {};
   for (const [name, run] of Object.entries(parts)) {
     try { done[name] = await run(api, done.remaster); } catch (error) { api.warn(name + ': ' + error); }

@@ -12,6 +12,7 @@ DropKnights turns your squad into crusader knights. It changes looks and sound o
 [*][b]Buildings:[/b] every one redone in stone, oak, slate and red tile, with battlements, banners and crosses.
 [*][b]Vehicles and craft:[/b] tanks, walkers, drones, landers, gunships and the Kestrel in white with red crosses.
 [*][b]Mothership:[/b] a flying fortress with a great red cross on its hull and stone halls inside.
+[*][b]Ship's crew:[/b] squires in mail and short tabards, dyed by the job they do. Officers and medics wear white with a red cape.
 [*][b]Title screen:[/b] Templar drop pods landing in the desert.
 [*][b]Interface:[/b] oak, gold and heraldic red with medieval pixel lettering. Every button works and sits where it did.
 [*][b]Names:[/b] every Dropnaut is Sir Somebody, drawn at random from about 180 names.
