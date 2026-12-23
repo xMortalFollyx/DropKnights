@@ -1,7 +1,7 @@
 {
   "id": "dropknights.mod",
   "name": "DropKnights",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "author": "xMortalFollyx",
   "description": "Drop-Knights: the whole player faction becomes a crusade. Knights, men-at-arms, squires and peasant colonists, stone and oak buildings with battlements and banners, white vehicles and ships with red crosses, a fortress mothership, deep helmeted voices, a medieval pixel interface and a full 2-bit soundtrack of 16 songs. Looks and sound only. Weapons, gear, classes and balance are the base game's own.",
   "script": "main.js",
