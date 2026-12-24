@@ -42,11 +42,11 @@ export async function soldiers() {
   return parts.find(p => p && typeof p === 'object' && typeof p.setBody === 'function' && typeof p.lookFor === 'function') || null;
 }
 
-// Which of the armours a leader wears. It hangs on his name, so he keeps it for the whole campaign.
+// Which of the armours a leader wears. It hangs on his first name (kept as face when he is renamed), so he keeps it.
 export const VARIANTS = ['marshal', 'lionheart', 'warden', 'pilgrim', 'shieldbearer'];
 export function variantOf(u) {
   let h = 2166136261;
-  for (const c of String(u?.name || u?.id || '')) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  for (const c of String(u?.face || u?.name || u?.id || '')) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   return ((h ^ (h >>> 13)) >>> 0) % VARIANTS.length;
 }
 

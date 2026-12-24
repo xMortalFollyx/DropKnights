@@ -1,0 +1,52 @@
+[h1]DropKnights - a DROPNAUTS mod[/h1]
+[b]The drop pods are blessed. The rifles are loaded. Deus vult, Dropnauts.[/b]
+
+DropKnights turns your squad into crusader knights. It changes [b]looks and sound only[/b]: weapons, gear, classes, health and balance stay exactly as the base game made them.
+[hr][/hr]
+[h2]What you get[/h2]
+[list]
+[*][b]Knights:[/b] great helms, chainmail and white surcoats with red crosses.
+[*][b]Drop Leaders:[/b] five different armours. Crowned Marshal, Lionheart, Winged Warden, Pilgrim Captain and Shieldbearer. Each leader is given one and keeps it. Nobody else wears them.
+[*][b]Ground Forces:[/b] men-at-arms in quilted jacks, with three helmets and a shield or a pack. Colony militia wear the same.
+[*][b]Colonists:[/b] peasants in tunics, gowns, hoods and straw hats.
+[*][b]Buildings:[/b] every one you can build, redone in stone, oak, slate and red tile, with battlements, banners and crosses.
+[*][b]Vehicles and craft:[/b] tanks, walkers, drones, landers, gunships and the Kestrel in white with red crosses.
+[*][b]Mothership:[/b] a flying fortress with a great red cross on its hull and stone halls inside.
+[*][b]Ship's crew:[/b] squires in mail and short tabards, dyed by the job they do. Officers and medics wear white with a red cape.
+[*][b]Title screen:[/b] Templar drop pods landing in the desert.
+[*][b]Interface:[/b] oak, gold and heraldic red with medieval pixel lettering. Every button works and sits where it did.
+[*][b]Names:[/b] every Dropnaut is Sir and his last name, such as Sir Valcourt.
+[*][b]Voices:[/b] every squad line in a deep, helmeted voice, and two deep voices for Ground Forces and militia.
+[*][b]Music:[/b] 16 original 2-bit songs replace the whole standard soundtrack, from a tavern jig to a monks' choir to chiptune metal.
+[/list]
+[h2]How to install[/h2]
+[olist]
+[*]Subscribe, then open [b]Main menu > Mods[/b].
+[*]Turn off [b]Imperial Dominion[/b] and [b]The Bastion[/b]. They change the same things.
+[*]Turn on [b]DropKnights[/b] and allow [b]Run code[/b]. Most of the mod needs it.
+[*]Press [b]Reload mods[/b]. Restart the game for the full experience.
+[/olist]
+[h2]Good to know[/h2]
+[list]
+[*]The new names also appear in campaigns you started without the mod, and they stay in your save.
+[*]Enemies keep their normal look. Neutral towns share some of your buildings, so those turn medieval too.
+[*][b]Under the Light HD[/b] by KAL Foundry is supported from version 3.5.0. DropKnights detects it by itself: your people keep their medieval armour and clothes, and enemies get the HD mod's gear.
+[*]CHANGELOG.md in the mod lists what changed in each version.
+[/list]
+[h2]Bugs and ideas[/h2]
+Leave a comment here or open an issue on GitHub. Please include the mod version and your game version.
+[h2]Source code and licence[/h2]
+[url=https://github.com/xMortalFollyx/DropKnights]DropKnights on GitHub[/url]
+
+Code, models, art and music: GNU General Public License v3.0. You may use, change and share them, as long as you share your version under the same licence. The voices are the game's own recordings, reprocessed, and belong to KAL Foundry, except the Ground Forces' suppressing shout, which is used with permission.
+[h2]Credits[/h2]
+Made by [b]MortalFollyGaming[/b] (xMortalFollyx) for The Bastion, a multi-game community.
+[url=https://thebastion.tv/]thebastion.tv[/url]
+[hr][/hr]
+[h2]Special thanks[/h2]
+Thank you to [b]Prophet Of Merci[/b] for voicing one line in this mod.
+Thank you to [b]KAL Foundry[/b], the developers of DROPNAUTS, for making the game.
+
+And [b]to everyone who plays DropKnights: thank you.[/b] I made this mod because I love the idea of it, and it means a lot to me that you gave it a place in your game. Every download, comment and bug report is time you chose to spend on something I made, and I don't take that for granted.
+[hr][/hr]
+[i]Unofficial fan mod. DROPNAUTS belongs to KAL Foundry, who did not make or endorse this mod.[/i]

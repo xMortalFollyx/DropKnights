@@ -2,6 +2,7 @@
 // materials are traded for white enamel, stone and oak where the ship is shown, on the ship only,
 // and great red crosses are laid on the hull. They lift off with the roof when you look inside.
 import { material } from './remaster.js';
+import { hdMod } from './hd.js';
 
 // Which paint each of the game's own materials becomes, outside the hull and inside it.
 const OUTSIDE = {
@@ -19,11 +20,13 @@ const INSIDE = {
 const pictures = {};
 function picture(name, like) {
   if (pictures[name]) return pictures[name];
-  const size = 128, canvas = document.createElement('canvas');
+  // Never 128 wide: Under the Light HD takes every 128 wide picture for a road, and after a landing it cuts away
+  // whatever is not on its map of roads. That made the ship's floors and hull see-through.
+  const size = 256, canvas = document.createElement('canvas');
   canvas.width = canvas.height = size;
   const pen = canvas.getContext('2d'), image = pen.createImageData(size, size), px = material(name);
   for (let y = 0, i = 0; y < size; y++) for (let x = 0; x < size; x++, i += 4) {
-    const q = (y * 512 + x * 2) * 3;
+    const q = ((y >> 1) * 512 + (x >> 1) * 2) * 3;
     for (let c = 0; c < 3; c++) image.data[i + c] = (px[q + c] + px[q + 3 + c]) / 2;
     image.data[i + 3] = 255;
   }
@@ -136,7 +139,11 @@ export function crusaderShip(api, models) {
     const director = globalThis.__director, view = director?.views?.ship;
     if (!view?.ship || director.active !== view) return;
     const badge = view.ship.getObjectByName('dropknights:crosses');
-    if (badge) badge.visible = Object.values(view.deck?.roofs || {}).every(roof => roof.visible);
+    if (badge) {
+      badge.visible = Object.values(view.deck?.roofs || {}).every(roof => roof.visible);
+      // Under the Light HD's stronger light turns the usual red into coral.
+      if (hdMod()) badge.material.color.setRGB(0.26, 0.007, 0.012);
+    }
     if (models && now >= foes) { foes = now + 200; try { let top = view.ship; while (top.parent) top = top.parent; enemyCraft(models, top); } catch { foes = now + 10000; } }
     if (now < next) return;
     next = now + 700;

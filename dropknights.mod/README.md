@@ -18,10 +18,13 @@ base game's own.
 - **Title screen:** "Drop-Knights", with drop pods landing in the desert.
 - **Interface:** oak, parchment, gold and heraldic red, with pixel titles and frames and clear, plain small text. Every button and panel works
   and sits where it did. Health, hostile and warning colours are unchanged.
-- **Portraits:** the great helm, on one background colour per class.
-- **Names:** every Dropnaut is Sir Somebody, drawn at random from about 180 men's names. This covers campaigns started
-  with this mod; older saves keep their names.
-- **Voices:** every squad line in one deep, helmeted voice, pitched slightly differently per soldier.
+- **Portraits:** the great helm, on one background colour per class. The figure in the Loadout and Recruit windows is a
+  knight in the armour you pick, and the four kinds of armour have pictures to match.
+- **Names:** every Dropnaut is Sir and his own last name, such as Sir Valcourt. This covers campaigns you started
+  without the mod too, and the new names stay in your save.
+- **Voices:** every squad line in one deep, helmeted voice, pitched slightly differently per soldier. Ground Forces and
+  colony militia have two lower men's voices of their own. Colonists keep the game's voices.
+  Ground Forces and militia also have a new shout for suppressing fire.
 - **Music:** 16 original 2-bit songs and 6 short jingles. They replace every piece of the game's own music: title, hub,
   orbit, travel, each kind of world, tension, enemy towns, ground combat, ship combat and the victory and defeat cues.
 
@@ -33,9 +36,20 @@ are unchanged.
 
 1. Put the `dropknights.mod` folder in the mods folder (Main menu > Mods > Open mods folder). Keep that exact
    folder name: the game does not load the mod from a folder called anything else.
-2. Delete older copies (`xmortalfollyx.crusaders`, `xmortalfollyx.dropknights`) and turn off Imperial Dominion.
+2. Delete older copies (`xmortalfollyx.crusaders`, `xmortalfollyx.dropknights`) and turn off Imperial Dominion and The Bastion.
 3. Turn on DropKnights and allow Run code. The buildings, vehicles, ships, Drop Leader's armour, title art, interface, music, portraits and names need it.
 4. Press Reload mods.
+
+## Credits
+
+Made by MortalFollyGaming (GitHub: xMortalFollyx) for The Bastion, a multi-game community: https://thebastion.tv/
+
+Special thanks to Prophet Of Merci for voicing one line in this mod, and to KAL Foundry, the developers of DROPNAUTS, for
+making the game.
+
+And to everyone who plays DropKnights: thank you. It means a lot to me that you gave this mod a place in your game.
+
+What changed in each version is in `CHANGELOG.md`.
 
 ## Source and licence
 
@@ -44,8 +58,9 @@ Source: https://github.com/xMortalFollyx/DropKnights
 The mod's code, models, art and music are free software under the GNU General Public License, version 3 (see
 `LICENSE`). You may use, change and share them, as long as you share your version under the same licence.
 
-**Not covered by the GPL:** the files in `sfx/voice/knights`. They are the game's own squad recordings, reprocessed,
-and belong to KAL Foundry. The Barlow Condensed font in `ui` is under the SIL Open Font License (see `ui/OFL.txt`).
+**Not covered by the GPL:** the files in `sfx/voice/knights` and `sfx/voice/levies`. They are the game's own squad and militia
+recordings, reprocessed, and belong to KAL Foundry. One file there is different: `levy_suppressing_1.mp3` was supplied by the
+author, who has permission to use it. The Barlow Condensed font in `ui` is under the SIL Open Font License (see `ui/OFL.txt`).
 DROPNAUTS and its name also belong to KAL Foundry.
 
 This is an unofficial fan mod. It is not made or endorsed by KAL Foundry.
